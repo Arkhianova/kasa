@@ -1,9 +1,10 @@
 import { createBrowserRouter } from "react-router-dom";
 import AppLayout from "./layout/AppLayout.jsx";
+import Annonce from "./pages/Annonce";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
-import Annonce from "./pages/Annonce";
+import Logement from "./components/Logement/index.jsx";
 
 export const router = createBrowserRouter([
   {
@@ -11,7 +12,14 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "about", element: <About /> },
-      { path: "annonce/:id", element: <Annonce /> },
+      { path: "annonce", element: <Annonce />,
+          children: [
+            {
+              path: ":id",         
+              element: <Logement />,
+            },
+          ],
+        },
       { path: "*", element: <NotFound /> },
     ],
   },

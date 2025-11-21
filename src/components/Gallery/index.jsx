@@ -1,9 +1,9 @@
 import styles from "./Gallery.module.scss";
 import Card from "../Card";
-import jsonData from "../../json_data/logements.json";
+import logementsData from "../../json_data/logements.json";
 
 export default function Gallery() {
-  const data = jsonData.map((item) => ({
+  const data = logementsData.map((item) => ({
     id: item.id,
     title: item.title,
     cover: item.cover,

@@ -1,12 +1,10 @@
-import { useParams } from "react-router-dom";
-import styles from "./Annonce.module.scss";
+import styles from './Annonce.module.scss'
+import { Outlet } from 'react-router-dom';
 
 export default function Annonce() {
-  const { id } = useParams();
-
   return (
-    <div className={styles.Annonce}>
-      Annonce numéro : {id} 
+    <div className={styles.annonce}>
+      <Outlet />
     </div>
   );
 }

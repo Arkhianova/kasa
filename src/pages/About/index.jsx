@@ -6,7 +6,7 @@ export default function About() {
   return (
     <>
       <Banner page="about" />
-      <CollapseGroup />
+      <CollapseGroup page="about" />
     </>
   );
 }

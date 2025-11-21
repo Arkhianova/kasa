@@ -1,14 +1,19 @@
 import styles from "./CollapseGroup.module.scss";
 import Collapse from "../Collapse";
-import jsonData from "../../json_data/valeurs.json";
+import valeursData from "../../json_data/valeurs.json";
+import logementsData from "../../json_data/logements.json";
 
-export default function CollapseGroup() {
-  const data = jsonData.map((item) => ({
-    index: item.index,
+
+export default function CollapseGroup({ page }) {
+
+  let data = [];
+
+  if (page === "about") {
+    data = valeursData.map((item) => ({
     title: item.titre,
     description: item.description,
-  }));
-
+    }));
+    
   return (
     <section className={styles.collapseGroup}>
       {data.map((item, index) => (
@@ -16,4 +21,25 @@ export default function CollapseGroup() {
       ))}
     </section>
   );
+
+  }
+  else if (page === "annonce") {
+    data = logementsData.map((item) => ({
+      description: item.description,
+      equipments: item.equipments
+    }));
+    
+    return (
+    <section className={styles.collapseGroup}>
+        <Collapse key={index} title="description" content={data} />
+        <Collapse key={index} title={item.title} content={data} />
+    </section>
+  );
+
+   }
+
+
+  
+
+  
 }
