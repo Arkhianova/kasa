@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import styles from './Annonce.module.scss';
 import Loader from '../../components/Loader'
 import Carrousel from "../../components/Carrousel";
@@ -11,6 +11,7 @@ export default function Annonce() {
 
   const params = useParams();
   const id = params.id;
+  const navigate = useNavigate();
 
   const [annonce, setAnnonce] = useState([]);
   const [error, setError] = useState(false);
@@ -21,9 +22,13 @@ export default function Annonce() {
       setLoading(true);
       try {
         const data = await Api.getLogementById(id);
+        if (!data) {
+          navigate("/404", { replace: true });
+          return;
+        }
         setAnnonce(data);       // même si c'est un tableau vide
       } catch (err) {
-        setError(err.message);    // vraie erreur remontée depuis l'API
+           navigate("/404", { replace: true }); 
       } finally {
         setLoading(false);
       }
