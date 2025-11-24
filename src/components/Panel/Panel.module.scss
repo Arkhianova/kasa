@@ -1,0 +1,64 @@
+@use "../../sass/abstracts/mixins" as mix;
+@use "../../sass/abstracts/variables" as vars;
+@use "../../sass/base/typography" as typo;
+
+.panel {
+  @include mix.flex-cont(column, flex-start, flex-start, 0);
+  width: 100%
+}
+.subpanelsWrapper {
+  @include mix.flex-cont(column, flex-start, flex-start, 0.5rem);
+  width: 100%;
+  height: 100%;
+  @include mix.respond-to(1024px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+}
+
+.subpanelsWrapper section.collapseGroup {
+ margin-top: 0rem;
+}
+
+
+.panelOne {
+  @include mix.flex-cont(column, flex-start, flex-start, 0.5rem);
+  @include mix.respond-to(1024px) {
+    justify-content: space-between;
+  }
+}
+
+.panelTwo {
+    @include mix.flex-cont(row, space-between, center, 0);
+    width: 100%;
+     @include mix.respond-to(1024px) {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    width: unset;
+    gap: 1rem;
+  }
+}
+
+.title {
+  color: vars.$main-color;
+ @include typo.typo-meta {
+    font-size: 18px;
+    @include mix.respond-to(1024px) {
+      font-size: 36px;
+    }
+  }
+}
+
+.location {
+   @include typo.typo-meta {
+    font-size: 14px;
+    @include mix.respond-to(1024px) {
+      font-size: 18px;
+    }
+  }
+}
+
+.tags {
+@include mix.flex-cont(row, flex-start, center, 0.2rem);
+}

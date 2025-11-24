@@ -5,7 +5,15 @@
 .collapse {
   overflow: hidden;
   width: 100%;
-  border-radius: 0.325rem;
+   border-radius: 0.3125rem;
+}
+
+
+[data-page="about"] .collapse {
+  max-width: 1024px;
+  @include mix.respond-to(1024px) {
+    border-radius: 0.625rem;
+    }
 }
 
 .collapse:has(.open) .header {
@@ -17,17 +25,19 @@
   background-color: vars.$main-color;
   padding: 0.6rem;
   cursor: pointer;
-  border-radius: 0.325rem;
+   @include mix.respond-to(1024px) {
+    padding: 10px 20px 10px 10px;
+    }
 }
 .titre {
   color: vars.$white-font;
   transition: font-size 2.3s ease;
   @include typo.typo-title {
     font-size: 13px;
-    @include mix.respond-to(1024px) {
-      font-size: 24px;
-    }
   }
+  @include mix.respond-to(1024px) {
+      font-size: 18px;
+    }
 }
 .content {
   max-height: 0;
@@ -66,7 +76,7 @@
   transition: transform 0.5s ease;
   @include mix.respond-to(1024px) {
     width: 1.5rem;
-    height: 0.856rem;
+    height: 0.8125rem;
   }
 }
 

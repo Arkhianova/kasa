@@ -1,44 +1,35 @@
 import styles from "./CollapseGroup.module.scss";
 import Collapse from "../Collapse";
-// import valeursData from "../../json_data/valeurs.json";
-// import logementsData from "../../json_data/logements.json";
+import valeurs from "../../assets/valeurs.json";
 
 
-export default function CollapseGroup({ page }) {
+export default function CollapseGroup({ page, infos }) {
 
-  // let data = [];
+  let data = [];
 
-  // if (page === "about") {
-  //   data = valeursData.map((item) => ({
-  //   title: item.titre,
-  //   description: item.description,
-  //   }));
+  if (page === "about") {
+    data = valeurs;
+    return (
+    <section className={`${styles.collapseGroup} ${styles.about}`} data-page={page}>
+      {data.map((item, index) => (
+        <Collapse key={index} title={item.titre} content={item.description} />
+      ))}
+    </section>
+      );
+  }
+
+  if (page === "annonce") {
+
+    data = infos;
     
-  // return (
-  //   <section className={styles.collapseGroup}>
-  //     {data.map((item, index) => (
-  //       <Collapse key={index} title={item.title} content={item.description} />
-  //     ))}
-  //   </section>
-  // );
+    return (
+    <section className={`${styles.collapseGroup} ${styles.annonce}`} data-page={page}>
+        <Collapse title="Description" content={data.description} />
+        <Collapse title="Equipements" content={data.equipments} />
+    </section>
+  );
 
-  // }
-  // else if (page === "annonce") {
-  //   data = logementsData.map((item) => ({
-  //     description: item.description,
-  //     equipments: item.equipments
-  //   }));
-    
-  //   return (
-  //   <section className={styles.collapseGroup}>
-  //       <Collapse key={index} title="description" content={data} />
-  //       <Collapse key={index} title={item.title} content={data} />
-  //   </section>
-  // );
-
-  //  }
-
-<div>COllapseGRoup</div>
+   }
   
 
   

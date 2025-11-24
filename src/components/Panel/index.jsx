@@ -5,24 +5,30 @@ import Ratings from "../Ratings"
 import styles from "./Panel.module.scss"
 
 
+export default function Panel({data}) {
+  const { title, location, tags, host, rating } = data;
 
-export default function Panel() {
+  const collapseData = {
+    description : data.description,
+    equipments : data.equipments
+  }
 
   return (
     <section className={styles.panel}>
-      <div>
+      <div className={styles.subpanelsWrapper}>
         <div className={styles.panelOne}>
-          <h2 className={styles.title}></h2>
-          <h3 className={styles.location}></h3>
+          <h2 className={styles.title}>{title}</h2>
+          <h3 className={styles.location}>{location}</h3>
           <ul className={styles.tags}>
+            {tags.map((t) => (<Tag tag={t} />))}
           </ul>
         </div>
         <div className={styles.panelTwo}>
-          <Avatar />
-          <Ratings />
+          <Ratings rating={rating} />
+          <Avatar host={host} />
         </div>
       </div>
-      <CollapseGroup page="annonce" />
+      <CollapseGroup page="annonce" infos={collapseData} />
     </section>
   );
 }

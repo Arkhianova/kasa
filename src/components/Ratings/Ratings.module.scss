@@ -1,0 +1,22 @@
+@use "../../sass/abstracts/mixins" as mix;
+@use "../../sass/abstracts/variables" as vars;
+@use "../../sass/base/typography" as typo;
+
+.ratings {
+@include mix.flex-cont(row, flex-start, center, 0.5rem);
+svg {
+    width: 18px;   // taille de l'étoile
+    height: 18px;
+    @include mix.respond-to(1024px) {
+      width: 24px;   // taille de l'étoile
+    height: 24px;
+    }
+  }
+}
+.active path {
+  fill: vars.$main-color; // couleur des étoiles actives
+}
+svg path {
+  fill: lightgray; // couleur des étoiles inactives
+}
+

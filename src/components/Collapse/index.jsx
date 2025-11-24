@@ -5,6 +5,16 @@ import iconClosed from "../../assets/closed.png";
 export default function Collapse({ title, content }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  let element = null;
+
+  if (title || title === "Description") {
+   element = [ <p className={`${styles.paragraph} ${isOpen ? styles.show : ""}`}>{content}</p>]
+  }
+  if (title === "Equipements") {
+    let arr = content.map((item) => <li className={styles.item}>{item }</li>)
+    element = [<ul className={`${styles.paragraph} ${isOpen ? styles.show : ""}`}>{arr}</ul>];
+  }
+
   return (
     <div className={styles.collapse}>
       <div className={styles.header}>
@@ -19,9 +29,10 @@ export default function Collapse({ title, content }) {
       </div>
 
       <div className={`${styles.content} ${isOpen ? styles.open : ""}`}>
-        <p className={`${styles.paragraph} ${isOpen ? styles.show : ""}`}>
-          {content}
-        </p>
+     
+        {element}
+        
+    
       </div>
     </div>
   );
