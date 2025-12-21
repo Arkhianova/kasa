@@ -13,7 +13,7 @@ export default function Annonce() {
   const id = params.id;
   const navigate = useNavigate();
 
-  const [annonce, setAnnonce] = useState([]);
+  const [annonce, setAnnonce] = useState({});
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -28,17 +28,18 @@ export default function Annonce() {
         }
         setAnnonce(data);       // même si c'est un tableau vide
       } catch (err) {
-           navigate("/404", { replace: true }); 
+        setError(err.message);
+        navigate("/404", { replace: true });
       } finally {
         setLoading(false);
       }
     };
     fetchData();
-  }, [id]);
+  }, [id, navigate]);
 
   const cData = annonce ? annonce.pictures : [];
   const pData = annonce
-  ? {
+    ? {
       title: annonce.title,
       description: annonce.description,
       host: annonce.host,
@@ -47,7 +48,7 @@ export default function Annonce() {
       equipments: annonce.equipments,
       tags: annonce.tags
     }
-  : {
+    : {
       title: "",
       description: "",
       host: {},
@@ -58,16 +59,16 @@ export default function Annonce() {
     };
 
 
-   return (
-  <article className={styles.annonce}>
-    {loading && <Loader />}
-    {error && <p>{error}</p>}
-    {!loading && !error && (
-      <>
-        <Carrousel data={cData} />
-        <Panel data={pData} />
-      </>
-    )}
-  </article>
-);
+  return (
+    <article className={styles.annonce}>
+      {loading && <Loader />}
+      {error && <p>{error}</p>}
+      {!loading && !error && (
+        <>
+          <Carrousel data={cData} />
+          <Panel data={pData} />
+        </>
+      )}
+    </article>
+  );
 }

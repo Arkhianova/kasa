@@ -20,7 +20,7 @@ export default function Panel({data}) {
           <h2 className={styles.title}>{title}</h2>
           <h3 className={styles.location}>{location}</h3>
           <ul className={styles.tags}>
-            {tags.map((t) => (<Tag tag={t} />))}
+            {tags.map((t, idx) => (<Tag key={idx} tag={t} />))}
           </ul>
         </div>
         <div className={styles.panelTwo}>

@@ -3,7 +3,7 @@ import arrowLeft from "../../assets/left_arrow.png";
 import arrowRight from "../../assets/right_arrow.png";
 import styles from "./Carrousel.module.scss";
 
-export default function Carrousel({data}) {
+export default function Carrousel({ data }) {
 
   const [current, setCurrent] = useState(0);
   const total = data.length;

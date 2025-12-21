@@ -30,16 +30,16 @@ export default function Home() {
 
 
   return (
-  <>
-    <Banner page="home" />
+    <>
+      <Banner page="home" />
 
-    {loading && <Loader />}
+      {loading && <Loader />}
 
-    {error && (<p>{error + " yoooooo"}</p>)}
-    
-    {logements.length === 0 && (<p>Aucune annonce disponible.</p>)}
+      {error && (<p>{error}</p>)}
 
-    {!loading && !error && (<Gallery data={logements} />)}
-  </>
+      {logements.length === 0 && (<p>Aucune annonce disponible.</p>)}
+
+      {!loading && !error && (<Gallery data={logements} />)}
+    </>
   );
 }
