@@ -1,0 +1,21 @@
+@use '../../sass/abstracts/variables' as vars;
+@use "../../sass/abstracts/mixins" as mix;
+@use "../../sass/base/typography" as typo;
+
+.tag {
+  background-color: vars.$main-color;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  white-space: nowrap; // empeche de grossier la hauteur du premier tag
+  @include typo.typo-title {
+    font-size: 10px;
+    color: white;
+  }
+   @include mix.respond-to(1024px) {
+      font-size: 14px;
+      border-radius: 10px;
+      padding: 0.2rem 1rem;
+    }
+}

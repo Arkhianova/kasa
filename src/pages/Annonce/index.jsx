@@ -1,15 +1,14 @@
-import { useParams } from "react-router-dom";
-import styles from "./Annonce.module.scss";
+import { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import styles from './Annonce.module.scss';
+import Loader from '../../components/Loader'
+import Carrousel from "../../components/Carrousel";
+import Panel from "../../components/Panel";
+import Api from "../../api/api"
+
 
 export default function Annonce() {
-  const { id } = useParams();
 
-<<<<<<< HEAD
-  return (
-    <div className={styles.Annonce}>
-      Annonce numéro : {id} 
-    </div>
-=======
   const params = useParams();
   const id = params.id;
   const navigate = useNavigate();
@@ -71,6 +70,5 @@ export default function Annonce() {
         </>
       )}
     </article>
->>>>>>> 32aa5a0 (fix: adding missing keys to lists)
   );
 }

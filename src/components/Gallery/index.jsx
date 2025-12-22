@@ -1,9 +1,8 @@
 import styles from "./Gallery.module.scss";
 import Card from "../Card";
-import jsonData from "../../json_data/logements.json";
 
-export default function Gallery() {
-  const data = jsonData.map((item) => ({
+export default function Gallery({data}) {
+  const logementsData = data.map((item) => ({
     id: item.id,
     title: item.title,
     cover: item.cover,
@@ -11,7 +10,7 @@ export default function Gallery() {
 
   return (
     <section className={styles.gallery}>
-      {data.map((item) => (
+      {logementsData.map((item) => (
         <Card
           key={item.id}
           title={item.title}

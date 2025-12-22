@@ -1,0 +1,27 @@
+@use "../../sass/abstracts/mixins" as mix;
+@use "../../sass/abstracts/variables" as vars;
+@use "../../sass/base/typography" as typo;
+
+.avatar {
+   @include mix.flex-cont(row, flex-start, center, 0.5rem);
+}
+.authorTitle {
+   min-width: 0;
+   white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  @include typo.typo-meta;
+  @include mix.respond-to(1024px){
+    font-size: 18px;
+  }
+}
+
+.authorLogo{
+  width: 2rem;
+  height: 2rem;
+  border-radius: 45px;
+  @include mix.respond-to(1024px) {
+    width: 4rem;
+    height: 4rem;
+  }
+}

@@ -1,11 +1,23 @@
 @use "../../sass/abstracts/mixins" as mix;
 
 .collapseGroup {
-  @include mix.flex-cont(column, flex-start, null, 1.5rem);
+  @include mix.flex-cont(column, flex-start, null, 0.5rem);
   margin-top: 2rem;
-  max-width: 1023px;
   width: 100%;
+}
+
+.about {
+  align-items: center;
+  gap: 1.25rem;
   @include mix.respond-to(1024px) {
-    align-items: center;
+   gap: 1.875rem;
+  }
+}
+
+.annonce {
+  @include mix.respond-to(1024px) {
+    align-items: space-between;
+    flex-direction: row;
+    gap: 4.75rem;
   }
 }

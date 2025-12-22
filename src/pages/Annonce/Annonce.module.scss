@@ -1,0 +1,9 @@
+@use "../../sass/abstracts/mixins" as mix;
+@use "../../sass/abstracts/variables" as vars;
+@use "../../sass/base/typography" as typo;
+
+
+.annonce {
+ @include mix.flex-cont(column, flex-start, center, 1rem);
+ width: 100%;
+}

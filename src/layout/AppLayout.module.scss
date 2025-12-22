@@ -1,7 +1,7 @@
 @use "../sass/abstracts/mixins.scss" as mix;
 
 .main {
-  @include mix.flex-cont(column, flex-start, center, null);
+  @include mix.flex-cont(column, flex-start, null, null);
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;

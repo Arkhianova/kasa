@@ -1,10 +1,10 @@
 import React from "react";
 import styles from "./Tag.module.scss";
 
-export default function Tag() {
+export default function Tag({tag}) {
   return (
-    <div className={styles.tag}>
-      Tag
-    </div>
+    <li className={styles.tag}>
+      {tag}
+    </li>
   );
 }
