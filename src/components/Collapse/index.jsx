@@ -11,7 +11,7 @@ export default function Collapse({ title, content }) {
   }
   if (title === "Equipements") {
     let arr = content.map((item, idx) => <li key={idx} className={styles.item}>{item}</li>)
-    element = [<ul className={`${styles.paragraph} ${isOpen ? styles.show : ""}`}>{arr}</ul>];
+    element = (<ul className={`${styles.paragraph} ${isOpen ? styles.show : ""}`}>{arr}</ul>);
   }
 
   return (
